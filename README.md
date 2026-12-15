@@ -326,6 +326,7 @@
             justify-content: space-between;
             gap: 10px;
             box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            z-index: 30;
         }
 
         .top-left {
@@ -438,6 +439,129 @@
             border-color: var(--fire-red);
         }
 
+        /* ÜST BİLDİRİM ŞERİDİ (15 SANİYE GÖRÜNÜR) */
+        #top-announcement-banner {
+            display: none;
+            position: relative;
+            background: linear-gradient(90deg, #991b1b 0%, #dc2626 55%, #b45309 100%);
+            color: #ffffff;
+            padding: 10px 16px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            z-index: 28;
+            box-shadow: 0 6px 18px rgba(153, 27, 27, 0.28);
+            border-bottom: 2px solid #fbbf24;
+            animation: slideDownBanner 0.3s ease;
+        }
+
+        @keyframes slideDownBanner {
+            from { opacity: 0; transform: translateY(-100%); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .banner-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .banner-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.18);
+            color: #fde047;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .banner-content {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #fde047;
+        }
+
+        .banner-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 1px;
+        }
+
+        .banner-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .banner-timer-pill {
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fde047;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .banner-open-btn {
+            background: #ffffff;
+            color: #991b1b;
+            border: none;
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .banner-close-btn {
+            background: rgba(15, 23, 42, 0.35);
+            color: #ffffff;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .banner-progress-bar {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 3px;
+            background: #fde047;
+            width: 100%;
+            transition: width 1s linear;
+        }
+
         /* İÇERİK GÖRÜNTÜLEYİCİ */
         .content-viewer {
             flex: 1;
@@ -457,6 +581,183 @@
             border: none !important;
             display: none;
             background: #ffffff;
+        }
+
+        /* DUYURULAR SEKMESİ EKRANI */
+        #announcements-view {
+            display: none;
+            position: absolute;
+            inset: 0;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 22px 18px calc(30px + var(--safe-bottom)) 18px;
+            background: var(--bg-main);
+            z-index: 15;
+        }
+
+        .announcements-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .announcements-header-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #7f1d1d 100%);
+            border-bottom: 4px solid var(--fire-amber);
+            border-radius: 18px;
+            padding: 20px 22px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+        }
+
+        .announcements-header-card h2 {
+            font-size: 18px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .announcements-header-card h2 i {
+            color: #fbbf24;
+        }
+
+        .announcements-header-card p {
+            font-size: 12.5px;
+            color: #cbd5e1;
+        }
+
+        .announcement-card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-left: 5px solid var(--fire-red);
+            border-radius: 18px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .announcement-card.urgent {
+            border-left-color: #dc2626;
+            background: linear-gradient(180deg, #fffafa 0%, #ffffff 100%);
+        }
+
+        .announcement-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        .announcement-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #fef2f2;
+            color: var(--fire-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            border: 1px solid #fecaca;
+        }
+
+        .author-info strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .author-info small {
+            display: block;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .announcement-badge {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .announcement-title {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.35;
+        }
+
+        .announcement-body {
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .announcement-image-wrap {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            background: #0f172a;
+            max-height: 440px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-in;
+        }
+
+        .announcement-image-wrap img {
+            width: 100%;
+            max-height: 440px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* GÖRSEL ÖNİZLEME MODALI */
+        #image-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.92);
+            z-index: 9500;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            cursor: zoom-out;
+        }
+
+        #image-lightbox img {
+            max-width: 96vw;
+            max-height: 90vh;
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
         }
 
         /* ACİL DURUM TELEFONLARI EKRANI */
@@ -878,7 +1179,8 @@
 
         /* TAM EKRAN MODU */
         body.fullscreen-mode .sidebar,
-        body.fullscreen-mode .top-bar {
+        body.fullscreen-mode .top-bar,
+        body.fullscreen-mode #top-announcement-banner {
             display: none !important;
         }
 
@@ -973,6 +1275,58 @@
             color: var(--text-dark);
             font-size: 15px;
             min-height: 44px;
+        }
+
+        textarea.form-control {
+            min-height: 96px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .image-upload-box {
+            border: 2px dashed #cbd5e1;
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .image-upload-box:hover {
+            border-color: var(--fire-red);
+            background: #fef2f2;
+        }
+
+        .image-preview-container {
+            display: none;
+            margin-top: 10px;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            max-width: 320px;
+        }
+
+        .image-preview-container img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .remove-preview-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(15, 23, 42, 0.8);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 5px 9px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         .btn-primary {
@@ -1192,6 +1546,13 @@
                 justify-content: center;
                 border-radius: 10px;
             }
+            #top-announcement-banner {
+                padding: 9px 12px;
+                gap: 8px;
+            }
+            .banner-open-btn {
+                display: none;
+            }
             #home-dashboard {
                 padding: 14px 14px calc(24px + var(--safe-bottom)) 14px;
             }
@@ -1284,6 +1645,11 @@
         </div>
     </div>
 
+    <!-- TAM EKRAN GÖRSEL ÖNİZLEME -->
+    <div id="image-lightbox" onclick="closeImageLightbox()">
+        <img id="lightbox-img" src="" alt="Duyuru Görseli">
+    </div>
+
     <button id="exit-fullscreen-btn" onclick="toggleFullscreenMode()">
         <i class="fa-solid fa-compress"></i> Menüyü Göster
     </button>
@@ -1341,6 +1707,29 @@
                 </div>
             </header>
 
+            <!-- ÜST BİLDİRİM ŞERİDİ (15 SANİYE GÖRÜNÜR) -->
+            <div id="top-announcement-banner">
+                <div class="banner-left" onclick="openAnnouncementsTab()">
+                    <div class="banner-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div class="banner-content">
+                        <div class="banner-tag">
+                            <i class="fa-solid fa-bell"></i> YENİ DUYURU • VARDİYA AMİRİ MURAT ORTAÇ
+                        </div>
+                        <div class="banner-text" id="banner-announcement-text">Duyuru yükleniyor...</div>
+                    </div>
+                </div>
+                <div class="banner-right">
+                    <span class="banner-timer-pill" id="banner-countdown">15 sn</span>
+                    <button type="button" class="banner-open-btn" onclick="openAnnouncementsTab()">Görüntüle</button>
+                    <button type="button" class="banner-close-btn" onclick="hideTopAnnouncementBanner()" title="Bildirimi Kapat">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="banner-progress-bar" id="banner-progress-bar"></div>
+            </div>
+
             <div class="content-viewer">
                 <!-- İTFAİYE ANA EKRAN TASARIMI -->
                 <div id="home-dashboard">
@@ -1355,7 +1744,7 @@
                                     <div class="hero-badge">
                                         <span class="dot"></span> A VARDİYASI • GÖREVE HAZIR
                                     </div>
-                                    <h2 class="hero-title">AOSB İtfaiye Komuta & Operasyon Portalı</h2>
+                                    <h2 class="hero-title">A Vardiyası İtfaiye Komuta & Operasyon Portalı</h2>
                                     <p class="hero-sub">Vardiya Amiri <strong>Murat ORTAÇ</strong> • Saha Takip, Hidrant, YSC, Günlük Log ve Araç Yönetimi</p>
                                 </div>
                             </div>
@@ -1401,11 +1790,32 @@
                     </div>
                 </div>
 
+                <!-- DUYURULAR SEKMESİ EKRANI (SADECE OKUMA - PAYLAŞIM YALNIZCA ADMİN PANELİNDE) -->
+                <div id="announcements-view">
+                    <div class="announcements-wrapper">
+                        <div class="announcements-header-card">
+                            <div>
+                                <h2><i class="fa-solid fa-bullhorn"></i> VARDİYA & KURUM DUYURULARI</h2>
+                                <p>Yalnızca Vardiya Amiri (Admin) tarafından yayınlanan resmi bilgilendirmeler ve saha görselleri</p>
+                            </div>
+                            <button type="button" class="action-btn" onclick="loadAnnouncements(true)">
+                                <i class="fa-solid fa-rotate"></i> <span>Yenile</span>
+                            </button>
+                        </div>
+
+                        <div id="announcements-feed">
+                            <div class="announcement-card" style="text-align: center; color: #64748b; padding: 28px;">
+                                Duyurular yükleniyor...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- ACİL DURUM TELEFONLARI EKRANI -->
                 <div id="emergency-phones-view">
                     <div class="emergency-header-card">
                         <h2><i class="fa-solid fa-phone-volume"></i> ACİL DURUM TELEFONLARI</h2>
-                        <p>AOSB ve acil müdahale birimlerinin doğrudan arama hatları</p>
+                        <p>Acil müdahale birimlerinin doğrudan arama hatları</p>
                     </div>
 
                     <div class="sabit-hatlar">
@@ -1541,6 +1951,64 @@
                                 </div>
                             </div>
 
+                            <!-- ADMİN DUYURU & GÖRSEL YAYINLAMA BÖLÜMÜ -->
+                            <div class="admin-card">
+                                <h2><i class="fa-solid fa-bullhorn"></i> Duyuru & Görsel Yayınla (Yalnızca Admin Yetkili)</h2>
+                                <p style="font-size: 13px; color: #64748b; margin-bottom: 14px;">
+                                    Yayınlanan duyurular <strong>DUYURULAR</strong> sekmesinde listelenir, Google Sheet'e kaydedilir ve portalın üst kısmında <strong>15 saniye</strong> boyunca bildirim olarak görünür.
+                                </p>
+
+                                <div class="form-group">
+                                    <label>Duyuru Başlığı</label>
+                                    <input type="text" id="ann-title-input" class="form-control" placeholder="Örn: Vardiya Nöbet Çizelgesi / Tatbikat Bilgilendirmesi">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Duyuru Metni</label>
+                                    <textarea id="ann-content-input" class="form-control" placeholder="Personel ile paylaşılacak duyuru detaylarını yazınız..."></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Görsel Ekle (İsteğe Bağlı - Fotoğraf / Afiş / Belge)</label>
+                                    <input type="file" id="ann-image-input" accept="image/*" style="display: none;" onchange="handleAnnouncementImageSelect(event)">
+                                    <div class="image-upload-box" onclick="document.getElementById('ann-image-input').click()">
+                                        <i class="fa-solid fa-cloud-arrow-up" style="font-size: 22px; color: var(--fire-red); margin-bottom: 6px; display: block;"></i>
+                                        <strong style="font-size: 13.5px; color: #0f172a; display: block;">Cihazdan Resim Seçmek İçin Tıklayın</strong>
+                                        <small style="font-size: 11.5px; color: #64748b;">JPG, PNG veya WEBP formatında fotoğraf yükleyebilirsiniz</small>
+                                    </div>
+                                    <div class="image-preview-container" id="ann-image-preview-box">
+                                        <img id="ann-image-preview" src="" alt="Önizleme">
+                                        <button type="button" class="remove-preview-btn" onclick="clearAnnouncementImage()">
+                                            <i class="fa-solid fa-trash"></i> Kaldır
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="btn-primary" id="publish-ann-btn" onclick="publishAnnouncement()">
+                                    <i class="fa-solid fa-paper-plane"></i> DUYURUYU YAYINLA VE 15 SN BİLDİRİM GÖNDER
+                                </button>
+
+                                <div class="log-table-wrap" style="margin-top: 18px;">
+                                    <table class="log-table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Başlık</th>
+                                                <th>İçerik Özeti</th>
+                                                <th>Görsel</th>
+                                                <th>Tarih / Saat</th>
+                                                <th>İşlem</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="admin-announcements-tbody">
+                                            <tr>
+                                                <td colspan="6" style="text-align: center; color: #64748b; padding: 16px;">Henüz yayınlanmış duyuru bulunmuyor.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
                             <!-- GİRİŞ DURUMU & ORTAK ŞİFRE -->
                             <div class="admin-card">
                                 <h2><i class="fa-solid fa-lock"></i> Site Giriş Durumu & Ortak Kullanıcı Şifresi</h2>
@@ -1658,12 +2126,21 @@
 
     <script>
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz79PS1VFkQZfIEDe81PO2vnt-BdfMBl9FuAyEDC2kThJvUTxR9TBpY6DtxpBcfnRwJTA/exec";
+        const ANNOUNCEMENTS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSKDzRkF13NK-2wZhpP8D_H7AHA-HNjzuvB3WEanyiPJ4bBVyBh03A-VlnA0RATu0qAw/exec";
 
         const ADMIN_USER = "12544424006";
         const ADMIN_PASS = "394397";
 
         const menuItems = [
             { title: "ANA EKRAN", isHome: true, icon: "fa-fire-flame-curved" },
+            {
+                title: "DUYURULAR",
+                isAnnouncements: true,
+                icon: "fa-bullhorn",
+                desc: "Vardiya Amiri resmi duyuruları ve saha görselleri",
+                accent: "#b91c1c",
+                soft: "#fef2f2"
+            },
             {
                 title: "ACİL DURUM TELEFONLARI",
                 isEmergencyPhones: true,
@@ -1736,6 +2213,11 @@
             logs: []
         };
 
+        let announcementsList = [];
+        let selectedAnnouncementImageBase64 = "";
+        let bannerCountdownInterval = null;
+        let isAdminAuthenticated = false;
+
         let navigationHistory = [{ type: "tab", index: 0 }];
         let isGoingBack = false;
 
@@ -1745,6 +2227,7 @@
             startLiveClock();
             loadTab(0);
             await initSiteLock();
+            await loadAnnouncements(false);
         };
 
         function startLiveClock() {
@@ -1807,6 +2290,10 @@
             return typeof APPS_SCRIPT_URL === "string" && APPS_SCRIPT_URL.trim().startsWith("https://");
         }
 
+        function hasAnnouncementsBackend() {
+            return typeof ANNOUNCEMENTS_SCRIPT_URL === "string" && ANNOUNCEMENTS_SCRIPT_URL.trim().startsWith("https://");
+        }
+
         async function apiGet(params) {
             const query = new URLSearchParams(params).toString();
             const res = await fetch(`${APPS_SCRIPT_URL}?${query}`, { method: "GET" });
@@ -1815,6 +2302,21 @@
 
         async function apiPost(payload) {
             const res = await fetch(APPS_SCRIPT_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            });
+            return await res.json();
+        }
+
+        async function annApiGet(params) {
+            const query = new URLSearchParams(params).toString();
+            const res = await fetch(`${ANNOUNCEMENTS_SCRIPT_URL}?${query}`, { method: "GET" });
+            return await res.json();
+        }
+
+        async function annApiPost(payload) {
+            const res = await fetch(ANNOUNCEMENTS_SCRIPT_URL, {
                 method: "POST",
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
                 body: JSON.stringify(payload)
@@ -1879,12 +2381,14 @@
             document.getElementById("current-page-title").innerText = selected.title;
 
             const homeEl = document.getElementById("home-dashboard");
+            const announcementsEl = document.getElementById("announcements-view");
             const emergencyEl = document.getElementById("emergency-phones-view");
             const frame = document.getElementById("content-frame");
             const reloadBtn = document.getElementById("btn-reload");
             const extBtn = document.getElementById("external-link-btn");
 
             homeEl.style.display = "none";
+            announcementsEl.style.display = "none";
             emergencyEl.style.display = "none";
             frame.style.display = "none";
             reloadBtn.style.display = "none";
@@ -1892,6 +2396,9 @@
 
             if (selected.isHome) {
                 homeEl.style.display = "block";
+            } else if (selected.isAnnouncements) {
+                announcementsEl.style.display = "block";
+                renderAnnouncementsFeed();
             } else if (selected.isEmergencyPhones) {
                 emergencyEl.style.display = "block";
             } else {
@@ -1904,6 +2411,13 @@
                     frame.setAttribute("data-current-url", selected.url);
                     frame.src = selected.url;
                 }
+            }
+        }
+
+        function openAnnouncementsTab() {
+            const annIndex = menuItems.findIndex(m => m.isAnnouncements);
+            if (annIndex > -1) {
+                loadTab(annIndex);
             }
         }
 
@@ -1979,9 +2493,14 @@
             document.getElementById("current-page-title").innerText = "ADMIN YÖNETİM PANELİ";
             document.getElementById("iframe-controls").style.display = "none";
             document.getElementById("home-dashboard").style.display = "none";
+            document.getElementById("announcements-view").style.display = "none";
             document.getElementById("emergency-phones-view").style.display = "none";
             document.getElementById("content-frame").style.display = "none";
             document.getElementById("admin-view").style.display = "block";
+
+            if (isAdminAuthenticated) {
+                renderAdminAnnouncementsTable();
+            }
 
             if (window.innerWidth <= 768) {
                 document.getElementById("sidebar").classList.remove("open");
@@ -1995,21 +2514,364 @@
             const errorMsg = document.getElementById("admin-login-error");
 
             if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                isAdminAuthenticated = true;
                 errorMsg.style.display = "none";
                 document.getElementById("admin-login-box").style.display = "none";
                 document.getElementById("admin-dashboard").style.display = "block";
                 await refreshAdminFromSheet();
+                await loadAnnouncements(false);
+                renderAdminAnnouncementsTable();
             } else {
                 errorMsg.style.display = "block";
             }
         }
 
         function logoutAdmin() {
+            isAdminAuthenticated = false;
             document.getElementById("admin-user").value = "";
             document.getElementById("admin-pass").value = "";
             document.getElementById("admin-dashboard").style.display = "none";
             document.getElementById("admin-login-box").style.display = "block";
         }
+
+        /* =========================================================
+           DUYURU & 15 SANİYELİK ÜST BİLDİRİM YÖNETİMİ
+           ========================================================= */
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function handleAnnouncementImageSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxDim = 1000;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    const canvas = document.createElement("canvas");
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    selectedAnnouncementImageBase64 = canvas.toDataURL("image/jpeg", 0.78);
+                    document.getElementById("ann-image-preview").src = selectedAnnouncementImageBase64;
+                    document.getElementById("ann-image-preview-box").style.display = "block";
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearAnnouncementImage() {
+            selectedAnnouncementImageBase64 = "";
+            document.getElementById("ann-image-input").value = "";
+            document.getElementById("ann-image-preview").src = "";
+            document.getElementById("ann-image-preview-box").style.display = "none";
+        }
+
+        async function loadAnnouncements(forceShowBanner) {
+            let localAnnouncements = [];
+            try {
+                localAnnouncements = JSON.parse(localStorage.getItem("portal_announcements") || "[]");
+            } catch (e) {
+                localAnnouncements = [];
+            }
+
+            announcementsList = Array.isArray(localAnnouncements) ? localAnnouncements : [];
+
+            if (hasAnnouncementsBackend()) {
+                try {
+                    const data = await annApiGet({ action: "getAnnouncements" });
+                    if (data && data.ok && Array.isArray(data.announcements)) {
+                        announcementsList = data.announcements;
+                        try {
+                            localStorage.setItem("portal_announcements", JSON.stringify(announcementsList));
+                        } catch (e) {}
+                    }
+                } catch (e) {}
+            }
+
+            renderAnnouncementsFeed();
+            if (isAdminAuthenticated) {
+                renderAdminAnnouncementsTable();
+            }
+
+            if (announcementsList.length > 0) {
+                const latest = announcementsList[0];
+                const lastSeenId = sessionStorage.getItem("portal_last_banner_id");
+                if (forceShowBanner || String(latest.id) !== String(lastSeenId)) {
+                    sessionStorage.setItem("portal_last_banner_id", String(latest.id));
+                    showTopAnnouncementBanner(latest);
+                }
+            }
+        }
+
+        async function publishAnnouncement() {
+            if (!isAdminAuthenticated) {
+                alert("Bu işlem için Admin girişi gereklidir!");
+                return;
+            }
+
+            const title = document.getElementById("ann-title-input").value.trim();
+            const content = document.getElementById("ann-content-input").value.trim();
+
+            if (!title && !content && !selectedAnnouncementImageBase64) {
+                alert("Lütfen duyuru başlığı, metni veya bir görsel ekleyiniz.");
+                return;
+            }
+
+            const now = new Date();
+            const newItem = {
+                id: "ann_" + Date.now(),
+                title: title || "Vardiya Amiri Bilgilendirmesi",
+                content: content,
+                image: selectedAnnouncementImageBase64 || "",
+                author: "Murat ORTAÇ • Vardiya Amiri",
+                date: now.toLocaleDateString("tr-TR"),
+                time: now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }),
+                timestamp: now.getTime()
+            };
+
+            const btn = document.getElementById("publish-ann-btn");
+            btn.disabled = true;
+
+            try {
+                if (hasAnnouncementsBackend()) {
+                    try {
+                        const res = await annApiPost({
+                            action: "addAnnouncement",
+                            announcement: newItem
+                        });
+                        if (res && res.ok && res.imageUrl) {
+                            newItem.image = res.imageUrl;
+                        }
+                    } catch (e) {}
+                }
+
+                announcementsList.unshift(newItem);
+                try {
+                    localStorage.setItem("portal_announcements", JSON.stringify(announcementsList.slice(0, 40)));
+                } catch (e) {}
+
+                document.getElementById("ann-title-input").value = "";
+                document.getElementById("ann-content-input").value = "";
+                clearAnnouncementImage();
+
+                if (hasAnnouncementsBackend()) {
+                    await loadAnnouncements(false);
+                } else {
+                    renderAnnouncementsFeed();
+                    renderAdminAnnouncementsTable();
+                }
+
+                sessionStorage.setItem("portal_last_banner_id", String(newItem.id));
+                showTopAnnouncementBanner(newItem);
+                showSavedNotification();
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function deleteAnnouncement(id) {
+            if (!isAdminAuthenticated) return;
+            if (!confirm("Bu duyuruyu silmek istediğinize emin misiniz?")) return;
+
+            announcementsList = announcementsList.filter(item => String(item.id) !== String(id));
+            try {
+                localStorage.setItem("portal_announcements", JSON.stringify(announcementsList));
+            } catch (e) {}
+
+            if (hasAnnouncementsBackend()) {
+                try {
+                    await annApiPost({ action: "deleteAnnouncement", id: id });
+                    await loadAnnouncements(false);
+                    return;
+                } catch (e) {}
+            }
+
+            renderAnnouncementsFeed();
+            renderAdminAnnouncementsTable();
+        }
+
+        function showTopAnnouncementBanner(announcement) {
+            const banner = document.getElementById("top-announcement-banner");
+            const textEl = document.getElementById("banner-announcement-text");
+            const countdownEl = document.getElementById("banner-countdown");
+            const progressEl = document.getElementById("banner-progress-bar");
+
+            if (!banner || !announcement) return;
+
+            if (bannerCountdownInterval) {
+                clearInterval(bannerCountdownInterval);
+                bannerCountdownInterval = null;
+            }
+
+            const summary = announcement.content
+                ? `${announcement.title}: ${announcement.content}`
+                : announcement.title;
+
+            textEl.innerText = summary;
+            let remaining = 15;
+            countdownEl.innerText = `${remaining} sn`;
+            progressEl.style.transition = "none";
+            progressEl.style.width = "100%";
+
+            banner.style.display = "flex";
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    progressEl.style.transition = "width 15s linear";
+                    progressEl.style.width = "0%";
+                });
+            });
+
+            bannerCountdownInterval = setInterval(() => {
+                remaining -= 1;
+                if (remaining <= 0) {
+                    hideTopAnnouncementBanner();
+                } else {
+                    countdownEl.innerText = `${remaining} sn`;
+                }
+            }, 1000);
+        }
+
+        function hideTopAnnouncementBanner() {
+            const banner = document.getElementById("top-announcement-banner");
+            if (bannerCountdownInterval) {
+                clearInterval(bannerCountdownInterval);
+                bannerCountdownInterval = null;
+            }
+            if (banner) {
+                banner.style.display = "none";
+            }
+        }
+
+        function renderAnnouncementsFeed() {
+            const feed = document.getElementById("announcements-feed");
+            if (!feed) return;
+
+            if (!announcementsList || announcementsList.length === 0) {
+                feed.innerHTML = `
+                    <div class="announcement-card" style="text-align: center; color: #64748b; padding: 34px 20px;">
+                        <i class="fa-solid fa-bullhorn" style="font-size: 28px; color: #cbd5e1; margin-bottom: 10px; display: block;"></i>
+                        <strong style="color: #0f172a; font-size: 14.5px; display: block; margin-bottom: 4px;">Henüz yayınlanmış duyuru bulunmuyor.</strong>
+                        <span style="font-size: 12.5px;">Vardiya Amiri tarafından duyuru eklendiğinde burada görüntülenecektir.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            feed.innerHTML = announcementsList.map((item, idx) => {
+                const isLatest = idx === 0;
+                const imageHtml = item.image
+                    ? `<div class="announcement-image-wrap" onclick="openImageLightbox('${item.image}')">
+                           <img src="${item.image}" alt="${escapeHtml(item.title)}" loading="lazy">
+                       </div>`
+                    : "";
+
+                const contentHtml = item.content
+                    ? `<div class="announcement-body">${escapeHtml(item.content)}</div>`
+                    : "";
+
+                return `
+                    <article class="announcement-card ${isLatest ? "urgent" : ""}">
+                        <div class="announcement-meta">
+                            <div class="announcement-author">
+                                <div class="author-avatar">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+                                <div class="author-info">
+                                    <strong>${escapeHtml(item.author || "Murat ORTAÇ • Vardiya Amiri")}</strong>
+                                    <small>${escapeHtml(item.date || "")} • ${escapeHtml(item.time || "")}</small>
+                                </div>
+                            </div>
+                            <span class="announcement-badge">
+                                <i class="fa-solid fa-circle-exclamation"></i> ${isLatest ? "GÜNCEL DUYURU" : "RESMİ DUYURU"}
+                            </span>
+                        </div>
+                        <h3 class="announcement-title">${escapeHtml(item.title)}</h3>
+                        ${contentHtml}
+                        ${imageHtml}
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderAdminAnnouncementsTable() {
+            const tbody = document.getElementById("admin-announcements-tbody");
+            if (!tbody) return;
+
+            if (!announcementsList || announcementsList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #64748b; padding: 16px;">Henüz yayınlanmış duyuru bulunmuyor.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = announcementsList.map((item, idx) => {
+                const shortText = item.content
+                    ? (item.content.length > 42 ? item.content.slice(0, 42) + "..." : item.content)
+                    : "-";
+                const hasImg = item.image
+                    ? `<span class="badge-aktif">Var</span>`
+                    : `<span style="color:#94a3b8;">Yok</span>`;
+
+                return `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><strong>${escapeHtml(item.title)}</strong></td>
+                        <td>${escapeHtml(shortText)}</td>
+                        <td>${hasImg}</td>
+                        <td>${escapeHtml(item.date || "")} ${escapeHtml(item.time || "")}</td>
+                        <td>
+                            <button type="button" class="mini-btn delete-user" onclick="deleteAnnouncement('${escapeHtml(item.id)}')">
+                                <i class="fa-solid fa-trash"></i> Sil
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function openImageLightbox(src) {
+            const box = document.getElementById("image-lightbox");
+            const img = document.getElementById("lightbox-img");
+            if (box && img && src) {
+                img.src = src;
+                box.style.display = "flex";
+            }
+        }
+
+        function closeImageLightbox() {
+            const box = document.getElementById("image-lightbox");
+            if (box) {
+                box.style.display = "none";
+            }
+        }
+
+        /* =========================================================
+           MEVCUT GİRİŞ KİLİDİ VE KULLANICI YÖNETİMİ
+           ========================================================= */
 
         async function initSiteLock() {
             let lockEnabled = localStorage.getItem("portal_lock_enabled") === "true";
