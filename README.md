@@ -85,6 +85,11 @@
       padding: calc(18px + var(--safe-top)) calc(18px + var(--safe-right)) calc(18px + var(--safe-bottom)) calc(18px + var(--safe-left));
     }
 
+    #portal-lock-screen.guest-fullscreen-active {
+      padding: 0;
+      background: #0f172a;
+    }
+
     .lock-box {
       background: #ffffff;
       border-top: 6px solid var(--fire-red);
@@ -97,36 +102,46 @@
     }
 
     .lock-guest-shell {
-      width: 100%;
-      height: 100%;
-      max-width: 1200px;
-      max-height: 92dvh;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: 100vw;
+      max-height: 100dvh;
       background: #ffffff;
-      border-radius: 20px;
+      border-radius: 0;
       overflow: hidden;
       display: none;
       flex-direction: column;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
-      border-top: 5px solid var(--fire-amber);
+      box-shadow: none;
+      border-top: none;
+      z-index: 10000;
     }
 
     .lock-guest-bar {
       background: #0f172a;
       color: #ffffff;
-      padding: 10px 14px;
+      padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) 10px calc(14px + var(--safe-left));
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      border-bottom: 2px solid var(--fire-amber);
+      flex-shrink: 0;
     }
 
     .lock-guest-iframe {
       flex: 1;
       width: 100%;
       height: 100%;
+      min-height: 0;
       border: none;
       background: #ffffff;
+      padding-bottom: var(--safe-bottom);
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
     }
 
     .lock-icon {
@@ -677,6 +692,7 @@
       .checkbox-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .banner-open-btn { display: none; }
       #hydrant-map-container { height: 310px; }
+      .lock-guest-bar { padding: calc(8px + var(--safe-top)) calc(10px + var(--safe-right)) 8px calc(10px + var(--safe-left)); font-size: 12px; }
     }
     @media (max-width: 360px) { .modules-grid { grid-template-columns: minmax(0, 1fr); } }
 
@@ -722,14 +738,14 @@
 
     <div class="lock-guest-shell" id="portal-guest-shell">
       <div class="lock-guest-bar">
-        <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;">
-          <i class="fa-solid fa-user-group" style="color:#fbbf24;"></i> MİSAFİR GİRİŞİ
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          <i class="fa-solid fa-user-group" style="color:#fbbf24;flex-shrink:0;"></i> MİSAFİR GİRİŞİ
         </div>
         <button type="button" class="j-btn j-btn-amber j-btn-sm" onclick="closeGuestPortalInLockScreen()">
           <i class="fa-solid fa-arrow-left"></i> Giriş Ekranına Dön
         </button>
       </div>
-      <iframe id="portal-guest-iframe" class="lock-guest-iframe" src="about:blank" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe id="portal-guest-iframe" class="lock-guest-iframe" src="about:blank" playsinline allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </div>
 
@@ -1716,6 +1732,8 @@
 
     function openGuestPortalInLockScreen() {
       document.getElementById("portal-login-card").style.display = "none";
+      const lockScreen = document.getElementById("portal-lock-screen");
+      if (lockScreen) lockScreen.classList.add("guest-fullscreen-active");
       const shell = document.getElementById("portal-guest-shell");
       shell.style.display = "flex";
       document.getElementById("portal-guest-iframe").src = GUEST_PORTAL_URL;
@@ -1724,6 +1742,8 @@
     function closeGuestPortalInLockScreen() {
       document.getElementById("portal-guest-iframe").src = "about:blank";
       document.getElementById("portal-guest-shell").style.display = "none";
+      const lockScreen = document.getElementById("portal-lock-screen");
+      if (lockScreen) lockScreen.classList.remove("guest-fullscreen-active");
       document.getElementById("portal-login-card").style.display = "block";
     }
 
@@ -1748,11 +1768,13 @@
 
     async function checkInitialLockScreen() {
       if (!state.settings.lockEnabled) {
+        closeGuestPortalInLockScreen();
         document.getElementById("portal-lock-screen").style.display = "none";
         return;
       }
       const valid8h = getValidSavedSession();
       if (valid8h) {
+        closeGuestPortalInLockScreen();
         document.getElementById("portal-lock-screen").style.display = "none";
         return;
       }
